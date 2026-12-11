@@ -187,8 +187,11 @@ public final class AutoCraftingTerminalScreen extends AbstractContainerScreen<Au
     // ----- Drawing -----
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTick = graphics.partialTicks();
+        super.extractBackground(graphics);
         drawPanel(graphics, leftPos + BOOK_OFFSET, topPos, BOOK_WIDTH, PANEL_HEIGHT);
         drawPanel(graphics, leftPos, topPos, MACHINE_WIDTH, PANEL_HEIGHT);
         drawRecipeList(graphics, mouseX - leftPos, mouseY - topPos);
@@ -340,8 +343,11 @@ public final class AutoCraftingTerminalScreen extends AbstractContainerScreen<Au
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTick = graphics.partialTicks();
+        super.extractRenderState(graphics);
         int relativeX = mouseX - leftPos;
         int relativeY = mouseY - topPos;
         int hoveredPosition = gridSlotUnderMouse(relativeX, relativeY);
@@ -458,7 +464,7 @@ public final class AutoCraftingTerminalScreen extends AbstractContainerScreen<Au
     }
 
     @Override
-    protected boolean hasClickedOutside(double mouseX, double mouseY, int left, int top) {
+    protected boolean hasClickedOutside(double mouseX, double mouseY) {
         return !isInside(mouseX - leftPos, mouseY - topPos, BOOK_OFFSET, 0, TOTAL_WIDTH, PANEL_HEIGHT);
     }
 

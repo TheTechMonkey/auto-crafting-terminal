@@ -14,7 +14,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -31,7 +31,7 @@ public final class AutoCraftingTable implements ModInitializer {
     public static final AutoCraftingTerminalBlock BLOCK = new AutoCraftingTerminalBlock(BlockBehaviour.Properties.of()
             .setId(ResourceKey.create(Registries.BLOCK, BLOCK_ID))
             .mapColor(MapColor.WOOD)
-            .sound(SoundType.WOOD)
+            .sound(BlockSoundSets.WOOD)
             .strength(3.0f)
             .lightLevel(state -> 6)
             .noOcclusion());

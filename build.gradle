@@ -1,5 +1,5 @@
 plugins {
-    id "net.fabricmc.fabric-loom" version "1.17.21"
+    id "net.fabricmc.fabric-loom" version "1.19.7"
 }
 
 version = project.mod_version
@@ -12,6 +12,10 @@ base {
 repositories {
     mavenCentral()
     maven { url = "https://maven.terraformersmc.com/releases" }
+    exclusiveContent {
+        forRepository { maven { url = "https://api.modrinth.com/maven" } }
+        filter { includeGroup "maven.modrinth" }
+    }
 }
 
 loom {
@@ -31,8 +35,8 @@ dependencies {
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
     // Optional: only used for the settings screen when Mod Menu is installed.
     clientCompileOnly("com.terraformersmc:modmenu:${project.modmenu_version}") { transitive = false }
-    // Tom's Simple Storage: required at runtime; compiled against the jar the pack uses.
-    compileOnly files("libs/toms_storage_fabric-26.3-2.12.2.jar")
+    // Tom's Simple Storage from Modrinth: compiled against, and loaded in dev runs.
+    implementation "maven.modrinth:toms-storage:${project.toms_storage_version}"
 }
 
 processResources {

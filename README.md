@@ -1,6 +1,6 @@
 # Auto Crafting Terminal
 
-A Tom's Simple Storage add-on for Fabric, Minecraft 26.3. It's a terminal that crafts one recipe you pick, over and over, straight out of your storage network, and puts the results back.
+A Tom's Simple Storage add-on for Fabric, Minecraft 26.4. It's a terminal that crafts one recipe you pick, over and over, straight out of your storage network, and puts the results back.
 
 ## Using it
 
@@ -48,13 +48,13 @@ Shapeless: Tom's Crafting Terminal + Crafter + Redstone Dust.
 
 ## Requirements
 
-- Minecraft 26.3, Fabric Loader 0.19.5 or newer
+- Minecraft 26.4, Fabric Loader 0.20.1 or newer
 - Fabric API
 - Tom's Simple Storage
 
 ## Building
 
-Copy `toms_storage_fabric-26.3-2.12.2.jar` into a `libs` folder in this project, then run `gradlew build engineTest`. The engine test crafts real recipes against an in-memory storage.
+Run `gradlew build engineTest`. Tom's Simple Storage is pulled from Modrinth's maven. The engine test crafts real recipes against an in-memory storage.
 
 ## License
 

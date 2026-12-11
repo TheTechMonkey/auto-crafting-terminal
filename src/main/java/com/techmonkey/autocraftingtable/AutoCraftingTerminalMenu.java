@@ -79,7 +79,7 @@ public final class AutoCraftingTerminalMenu extends AbstractContainerMenu {
 
         // Hidden slots that carry the recipe preview (item types and result) to the client.
         for (int previewSlot = 0; previewSlot < PREVIEW_SLOT_COUNT; previewSlot++) {
-            addSlot(new Slot(previewItems, previewSlot, -10000, -10000) {
+            addSlot(new Slot(previewItems, previewSlot, -10000, -10000, Slot.Section.CONTAINER) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return false;
@@ -98,11 +98,11 @@ public final class AutoCraftingTerminalMenu extends AbstractContainerMenu {
         }
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
-                addSlot(new Slot(playerInventory, column + row * 9 + 9, PLAYER_X + column * 18, PLAYER_Y + row * 18));
+                addSlot(new Slot(playerInventory, column + row * 9 + 9, PLAYER_X + column * 18, PLAYER_Y + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int column = 0; column < 9; column++) {
-            addSlot(new Slot(playerInventory, column, PLAYER_X + column * 18, HOTBAR_Y));
+            addSlot(new Slot(playerInventory, column, PLAYER_X + column * 18, HOTBAR_Y, Slot.Section.HOTBAR));
         }
         addDataSlots(syncedData);
         refreshPreview();
